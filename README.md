@@ -1,6 +1,6 @@
 # Stenopos package registry
 
-The signed index that `tagma add` and `tagma publish` use (ADR-0039). It
+The signed index that `tagma dependency add` and `tagma publish` use (ADR-0039). It
 records where each package version's source lives and a hash of its files.
 It does not host any code.
 
