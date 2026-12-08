@@ -32,7 +32,7 @@ ssh-keygen -Y verify -f allowed_signers -I registry-root -n stenopos-registry \
 Packages are published by CI when a Stenopos-org package repository is
 tagged; entries are never edited by hand. Open publishing comes later.
 
-This repository is developed on the Stenopos Gitea server; the GitHub copy is
-published automatically after every build and test passes.
+This repository is published here automatically after every build and test
+passes.
 
 *Ἀσφάλεια περὶ πλείστου: security above all.*

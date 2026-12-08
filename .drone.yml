@@ -9,7 +9,7 @@ name: registry
 # have the recorded hash, and its manifest, dependencies and code match the
 # entry, capabilities included). On main, and daily (the
 # Drone cron job `snapshot`), the online key re-signs snapshot.toml with a new
-# counter and a 7-day expiry; CI commits it to Gitea ([CI SKIP]: no rebuild)
+# counter and a 7-day expiry; CI commits it to the development server ([CI SKIP]: no rebuild)
 # and publishes to GitHub, where tagma reads the index. tagma is built from
 # the Syntagma commit pinned in syntagma.lock.
 
@@ -25,15 +25,15 @@ image_pull_secrets:
 
 steps:
   - name: checks
-    image: gitea.tuxsmash.com/stenopos/ci:latest
+    image: ${DRONE_GIT_HTTP_URL:8:18}/stenopos/ci:latest
     environment:
       GITHUB_TOKEN:
         from_secret: github_token
     commands:
       - stenopos-checks
       - stenopos-fetch-seed syntagma.lock .seed
-    extra_hosts:
-      - gitea.tuxsmash.com:192.168.60.2
+      # What is published names no internal server or LAN address.
+      - if git grep -n -I -i -E 'tux[s]mash|192[.]168[.]'; then echo "internal names in tracked files"; exit 1; fi
 
   - name: tagma
     image: rust:1.80
@@ -42,19 +42,17 @@ steps:
         set -eu
         mkdir -p .ci
         pin="$(awk '$1=="commit"{print $2}' syntagma.lock)"
-        git clone -q https://gitea.tuxsmash.com/Stenopos/Syntagma.git .ci/Syntagma
+        git clone -q $${DRONE_GIT_HTTP_URL%/*}/Syntagma.git .ci/Syntagma
         git -C .ci/Syntagma checkout -q "$pin"
         bash .ci/Syntagma/scripts/ci-llvm.sh
         seed="$PWD/.seed"
         if [ -f .ci/Syntagma/ci/seed/stenopos-bootstrap-seed-x86_64 ]; then seed="$PWD/.ci/Syntagma/ci/seed/stenopos-bootstrap-seed-x86_64"; fi
         chmod +x "$seed"
-        git clone -q https://gitea.tuxsmash.com/Stenopos/std.git .ci/std
+        git clone -q $${DRONE_GIT_HTTP_URL%/*}/std.git .ci/std
         git -C .ci/std checkout -q "$(awk '$1=="commit"{print $2}' .ci/Syntagma/std.lock)"
         STENOPOS_STD="$PWD/.ci/std" bash .ci/Syntagma/scripts/build-tagma.sh "$seed" .ci/tagma
     depends_on:
       - checks
-    extra_hosts:
-      - gitea.tuxsmash.com:192.168.60.2
 
   - name: verify
     image: rust:1.80
@@ -66,7 +64,7 @@ steps:
         git fetch -q --unshallow origin 2>/dev/null || true
         before="$(printenv DRONE_COMMIT_BEFORE || true)"
         # Re-deriving an entry compiles the package: tagma needs std.
-        export STENOPOS_STD="$PWD/.ci/std" STENOPOS_CACHE="$PWD/.ci/cache"
+        export STENOPOS_STD="$PWD/.ci/std" STENOPOS_CACHE="$PWD/.ci/cache" STENOPOS_MIRROR="$${DRONE_GIT_HTTP_URL%/*/*}"
         if [ -n "$before" ] && git cat-file -e "$before^{commit}" 2>/dev/null; then
           git worktree add -q ../previous "$before"
           .ci/tagma registry check . --previous ../previous
@@ -82,8 +80,6 @@ steps:
         - push
         - pull_request
         - tag
-    extra_hosts:
-      - gitea.tuxsmash.com:192.168.60.2
 
   - name: sign
     image: rust:1.80
@@ -120,7 +116,7 @@ steps:
         counter="$(awk '$1=="counter"{print $3}' snapshot.toml)"
         git add snapshot.toml snapshot.toml.sig
         git -c user.name="Stenopos CI" -c user.email="ci@stenopos.invalid" commit -q -m "Snapshot $counter [CI SKIP]"
-        git -c http.extraheader="Authorization: token $GITEA_TOKEN" push -q https://gitea.tuxsmash.com/Stenopos/registry.git HEAD:refs/heads/main
+        git -c http.extraheader="Authorization: token $GITEA_TOKEN" push -q $${DRONE_GIT_HTTP_URL%/*}/registry.git HEAD:refs/heads/main
         echo "signed snapshot $counter"
     depends_on:
       - verify
@@ -131,11 +127,9 @@ steps:
         - cron
       branch:
         - main
-    extra_hosts:
-      - gitea.tuxsmash.com:192.168.60.2
 
   - name: publish
-    image: gitea.tuxsmash.com/stenopos/ci:latest
+    image: ${DRONE_GIT_HTTP_URL:8:18}/stenopos/ci:latest
     environment:
       GITHUB_TOKEN:
         from_secret: github_token

@@ -112,7 +112,7 @@ signature = "U1NIU0lH..."
 | Field | Rule |
 |---|---|
 | `name` | The package; must match the file's path |
-| `repository` | An `https://` URL of the package's git repository, made only of letters, digits and `- . _ /` (no `..`), at most 200 characters. A GitHub URL `https://github.com/<owner>/<repo>` has a mirror at `https://gitea.tuxsmash.com/<owner>/<repo>`, which tagma tries when GitHub fails |
+| `repository` | An `https://` URL of the package's git repository, made only of letters, digits and `- . _ /` (no `..`), at most 200 characters. For a GitHub URL `https://github.com/<owner>/<repo>`, tagma also tries `$STENOPOS_MIRROR/<owner>/<repo>` when GitHub fails and `STENOPOS_MIRROR` is set (a private copy; the commit and hash are checked the same way) |
 | `version` (array) | One table per published version, in increasing version order, no repeats |
 | `version.version` | The version |
 | `version.edition` | The language edition the package declares (`Tagma.toml`) |
