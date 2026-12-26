@@ -32,6 +32,7 @@ steps:
     commands:
       - stenopos-checks
       - stenopos-fetch-seed syntagma.lock .seed
+      - stenopos-fetch-toolchain syntagma.lock .toolchain
       # What is published names no internal server or LAN address.
       - if git grep -n -I -i -E 'tux[s]mash|192[.]168[.]'; then echo "internal names in tracked files"; exit 1; fi
 
@@ -50,7 +51,12 @@ steps:
         chmod +x "$seed"
         git clone -q $${DRONE_GIT_HTTP_URL%/*}/std.git .ci/std
         git -C .ci/std checkout -q "$(awk '$1=="commit"{print $2}' .ci/Syntagma/std.lock)"
-        STENOPOS_STD="$PWD/.ci/std" bash .ci/Syntagma/scripts/build-tagma.sh "$seed" .ci/tagma
+        # The published build of the pinned commit when the channels have it
+        # (stenopos-fetch-toolchain, in checks); else built from the seed.
+        if [ -x .toolchain/bin/tagma ]; then cp .toolchain/bin/tagma .ci/tagma; else
+          STENOPOS_STD="$PWD/.ci/std" bash .ci/Syntagma/scripts/build-tagma.sh "$seed" .ci/tagma
+        fi
+        rm -rf .toolchain                 # its std is not this repository's code
     depends_on:
       - checks
 
