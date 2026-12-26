@@ -37,7 +37,7 @@ steps:
       - if git grep -n -I -i -E 'tux[s]mash|192[.]168[.]'; then echo "internal names in tracked files"; exit 1; fi
 
   - name: tagma
-    image: rust:1.80
+    image: ${DRONE_GIT_HTTP_URL:8:18}/stenopos/build:latest
     commands:
       - |
         set -eu
@@ -61,7 +61,7 @@ steps:
       - checks
 
   - name: verify
-    image: rust:1.80
+    image: ${DRONE_GIT_HTTP_URL:8:18}/stenopos/build:latest
     commands:
       - |
         set -eu
@@ -88,7 +88,7 @@ steps:
         - tag
 
   - name: sign
-    image: rust:1.80
+    image: ${DRONE_GIT_HTTP_URL:8:18}/stenopos/build:latest
     environment:
       REGISTRY_SIGNING_KEY:
         from_secret: registry_signing_key
