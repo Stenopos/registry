@@ -1,7 +1,7 @@
 # Signed by the online key: snapshot.toml.sig (FORMAT.md).
-counter = 74
-created = "2026-12-31T03:50:14Z"
-expires = "2027-01-07T03:50:14Z"
+counter = 75
+created = "2026-12-31T03:54:29Z"
+expires = "2027-01-07T03:54:29Z"
 
 [files]
 "root.pub" = "sha256:599851ead655a1311b6c5cbd0f1bb21681802ae44b3c882c6e4d80904e4dbacd"
@@ -12,4 +12,4 @@ expires = "2027-01-07T03:50:14Z"
 "keys/stenopos-ci.toml" = "sha256:f2aeb66fc4d0e1f9871cffa0c57619a3e17753ad07f96b5dd591e06e3514bd2f"
 "keys/stenopos-ci.toml.sig" = "sha256:b0b4e5631960b670b1eb01759bffecc7875bd1ac1e74b16fa0dc46e9a07bc82a"
 "index/.keep" = "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-"index/stenopos/dotenv.toml" = "sha256:674b1020de9c99f18f03ed07016874004653118dedf0100c4099acebd6aba2b2"
+"index/stenopos/dotenv.toml" = "sha256:07b433f12dd77c59d7a840d5b4668dba7af07848129f6cca50ae9b3c2aaeca64"
