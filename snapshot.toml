@@ -1,7 +1,7 @@
 # Signed by the online key: snapshot.toml.sig (FORMAT.md).
-counter = 75
-created = "2026-12-31T03:54:29Z"
-expires = "2027-01-07T03:54:29Z"
+counter = 76
+created = "2026-12-31T06:19:36Z"
+expires = "2027-01-07T06:19:36Z"
 
 [files]
 "root.pub" = "sha256:599851ead655a1311b6c5cbd0f1bb21681802ae44b3c882c6e4d80904e4dbacd"
