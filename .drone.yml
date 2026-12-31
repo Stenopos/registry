@@ -69,6 +69,13 @@ steps:
         # be added or retracted.
         git fetch -q --unshallow origin 2>/dev/null || true
         before="$(printenv DRONE_COMMIT_BEFORE || true)"
+        # A new branch has no commit before its push: compare with main, where
+        # it branched. Re-deriving every published version would fail on the
+        # language changes before 1.0 (an entry is checked once, when added).
+        if [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then
+          git fetch -q origin main 2>/dev/null || true
+          before="$(git merge-base HEAD FETCH_HEAD 2>/dev/null || true)"
+        fi
         # Re-deriving an entry compiles the package: tagma needs std.
         export STENOPOS_STD="$PWD/.ci/std" STENOPOS_CACHE="$PWD/.ci/cache" STENOPOS_MIRROR="$${DRONE_GIT_HTTP_URL%/*/*}"
         if [ -n "$before" ] && git cat-file -e "$before^{commit}" 2>/dev/null; then
