@@ -1,3 +1,3 @@
 # The Syntagma commit whose tagma CI builds and runs on this registry
 # (Infra's `registry` pipeline).
-commit f827479802ca07d7d23e7411ad2af6026228fd56
+commit fa429d85dfad3bba488d60df848418ac3a7b907d
