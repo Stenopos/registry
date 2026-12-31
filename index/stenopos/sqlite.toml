@@ -1,0 +1,12 @@
+name = "stenopos/sqlite"
+repository = "https://github.com/Stenopos/sqlite"
+
+[[version]]
+version = "0.1.0"
+edition = "2026"
+commit = "287bfd3ea351150c36610798c0b66780f54ac73d"
+hash = "sha256:2fb1294407f8e3882d32c4459a07d8933cb60277d67fd55e92176503f8b5e4d7"
+caps = ["File", "Memory", "System"]
+published = "2026-12-31"
+publisher = "stenopos-ci"
+signature = "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgNZdd0x9VXQekzeW+oJaYAojc41ZYVyaafTxDzMTS7C4AAAAXc3Rlbm9wb3MtcmVnaXN0cnktZW50cnkAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAor0yz7/BUK6wSco/57u6cFkfdMsHNNyaUXqhR3kaCXRyCcIyqefUyHtemCcxsK2m9jQNOuJuabxeaHNV4pzNCw=="
