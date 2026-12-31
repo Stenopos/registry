@@ -20,3 +20,13 @@ caps = ["File"]
 published = "2026-12-04"
 publisher = "stenopos-ci"
 signature = "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgNZdd0x9VXQekzeW+oJaYAojc41ZYVyaafTxDzMTS7C4AAAAXc3Rlbm9wb3MtcmVnaXN0cnktZW50cnkAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdYnR8BMvW17ItZ5W6M7733tXAeMMS95giTci6cuXCiyBf1b17qaDHqJzoQdx+gk5IxN9sQx2T4n80E6LpquMCw=="
+
+[[version]]
+version = "1.0.2"
+edition = "2026"
+commit = "9f39aefeb457ebe9992ea2afc40b8000f87878b2"
+hash = "sha256:258953f86d9d2099c9e126c5c1de287b1cd9eef74a34d416cee3377920154d52"
+caps = ["File"]
+published = "2026-12-31"
+publisher = "stenopos-ci"
+signature = "U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgNZdd0x9VXQekzeW+oJaYAojc41ZYVyaafTxDzMTS7C4AAAAXc3Rlbm9wb3MtcmVnaXN0cnktZW50cnkAAAAAAAAABnNoYTUxMgAAAFMAAAALc3NoLWVkMjU1MTkAAABAdek2zMvhiW95UTGYQE4UKK0lfqOmGJxOXI7tuFCj2ydkghcylBkurgUsG9DDkgmZqGwsW+rKeqzdOcOFrnv7Bw=="
